@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 from app.core.config import settings
+from app.core.exceptions import InvalidParkingDurationException
 from app.core.time_provider import TimeProvider
 from app.models.enums import SpotType
 from app.services.pricing.strategies import (
@@ -57,9 +58,12 @@ class PricingCalculator:
             resolved_exit = resolved_exit.replace(tzinfo=timezone.utc)
 
         total_duration = resolved_exit - entry_time
+        if total_duration < timedelta(0):
+            raise InvalidParkingDurationException()
+
         grace = timedelta(minutes=settings.grace_period_minutes)
         grace_applied = total_duration <= grace
-        billable_duration = max(total_duration - grace, timedelta(0))
+        billable_duration = timedelta(0) if grace_applied else total_duration
 
         strategy = self.get_strategy(spot_type)
         fee = strategy.calculate_fee(billable_duration)

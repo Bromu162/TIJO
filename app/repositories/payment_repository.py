@@ -1,7 +1,6 @@
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from app.models.enums import PaymentMethod
 from app.models.payment import Payment
 
 
