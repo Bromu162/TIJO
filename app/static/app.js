@@ -348,8 +348,8 @@ async function loadPricing() {
           .join("")}
       </div>
       <div class="pricing-note">
-        ⏱ First <strong>${data.grace_period_minutes} minutes are free</strong>. 
-        Billing unit: <strong>${data.billing_unit}</strong>.
+        ⏱ Stays up to <strong>${data.grace_period_minutes} minutes are free</strong>. 
+        Longer stays are billed from entry time. Billing unit: <strong>${data.billing_unit}</strong>.
       </div>
     `;
   } catch (e) {
