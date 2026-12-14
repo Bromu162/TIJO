@@ -34,3 +34,8 @@ class InvalidLicensePlateException(ParkingException):
         super().__init__(
             f"License plate '{plate}' is invalid. Must be non-empty and alphanumeric."
         )
+
+
+class InvalidParkingDurationException(ParkingException):
+    def __init__(self) -> None:
+        super().__init__("Exit time cannot be earlier than entry time.")
